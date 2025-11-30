@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 185 84% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 185 84% 65%;
+
+    --secondary: 28 90% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 142 76% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 185 84% 45%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 185 84% 45%;
+    --chart-2: 28 90% 60%;
+    --chart-3: 142 76% 45%;
+    --chart-4: 265 70% 60%;
+    --chart-5: 45 93% 60%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 185 84% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 215 20% 90%;
+    --sidebar-ring: 185 84% 45%;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(185 84% 45%), hsl(185 84% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(28 90% 60%), hsl(28 90% 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(185 84% 45%) 0%, hsl(185 70% 55%) 50%, hsl(28 90% 60%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 8px 32px -8px hsl(185 84% 45% / 0.3);
+    --shadow-card: 0 2px 8px -2px hsl(215 25% 15% / 0.08);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 222 40% 8%;
+    --foreground: 210 40% 95%;
+
+    --card: 222 40% 11%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 222 40% 11%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 185 84% 55%;
+    --primary-foreground: 222 40% 8%;
+    --primary-glow: 185 84% 75%;
+
+    --secondary: 28 90% 65%;
+    --secondary-foreground: 222 40% 8%;
+
+    --muted: 217 32% 16%;
+    --muted-foreground: 215 20% 60%;
+
+    --accent: 142 76% 50%;
+    --accent-foreground: 222 40% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 18%;
+    --input: 217 32% 18%;
+    --ring: 185 84% 55%;
+
+    --chart-1: 185 84% 55%;
+    --chart-2: 28 90% 65%;
+    --chart-3: 142 76% 50%;
+    --chart-4: 265 70% 65%;
+    --chart-5: 45 93% 65%;
+
+    --sidebar-background: 222 40% 10%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 185 84% 55%;
+    --sidebar-primary-foreground: 222 40% 8%;
+    --sidebar-accent: 217 32% 16%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 217 32% 18%;
+    --sidebar-ring: 185 84% 55%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(185 84% 55%), hsl(185 84% 75%));
+    --gradient-secondary: linear-gradient(135deg, hsl(28 90% 65%), hsl(28 90% 75%));
+    --gradient-hero: linear-gradient(135deg, hsl(185 84% 55%) 0%, hsl(185 70% 60%) 50%, hsl(28 90% 65%) 100%);
+    
+    --shadow-glow: 0 8px 32px -8px hsl(185 84% 55% / 0.4);
+    --shadow-card: 0 4px 12px -4px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
